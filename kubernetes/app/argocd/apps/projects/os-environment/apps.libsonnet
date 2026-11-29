@@ -137,6 +137,11 @@
     destinationNamespace: 'infrastructure',
   },
   {
+    appName: 'headplane-prod',
+    appPath: 'kubernetes/app/headplane',
+    destinationNamespace: 'infrastructure',
+  },
+  {
     appName: 'homeassistant-prod',
     appPath: 'kubernetes/app/homeassistant',
     destinationNamespace: 'applications-and-services',

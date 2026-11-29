@@ -1,0 +1,33 @@
+server:
+  host: '0.0.0.0'
+  port: 3000
+  base_url: 'https://headplane.corp.aetherrootr.com'
+  cookie_secret_path: '/etc/headplane/secrets/cookie-secret'
+  cookie_secure: true
+  data_path: '/var/lib/headplane'
+
+headscale:
+  url: 'https://hs.aetherrootr.com'
+  api_key_path: '/etc/headplane/secrets/headscale-api-key'
+
+oidc:
+  enabled: true
+  issuer: 'https://authentik.aetherrootr.com/application/o/headplane/'
+  client_id: 'R6smxJSyxoRYZvwqVbyDLdM1EOCuVZ7Axj8H0yCY'
+  client_secret_path: '/etc/headplane/secrets/oidc-client-secret'
+  scope: 'openid email profile'
+  use_pkce: true
+  default_role: 'member'
+  disable_api_key_login: true
+
+# Headscale runs separately; use its HTTP API without process integration.
+integration:
+  agent:
+    enabled: false
+  docker:
+    enabled: false
+  kubernetes:
+    enabled: false
+    pod_name: 'headplane'
+  proc:
+    enabled: false

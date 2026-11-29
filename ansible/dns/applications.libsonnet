@@ -32,6 +32,7 @@ local k8sEdgeRouter = 'edge-router.corp.aetherrootr.com';
   dnsUtils.generateDNSAlias('sonarr.corp.aetherrootr.com', k8sEdgeRouter),
   dnsUtils.generateDNSAlias('argocd.corp.aetherrootr.com', k8sEdgeRouter),
   dnsUtils.generateDNSAlias('grafana.corp.aetherrootr.com', k8sEdgeRouter),
+  dnsUtils.generateDNSAlias('headplane.corp.aetherrootr.com', k8sEdgeRouter),
   dnsUtils.generateDNSAlias('prometheus-clash.corp.aetherrootr.com', k8sEdgeRouter),
   dnsUtils.generateDNSAlias('prometheus-common.corp.aetherrootr.com', k8sEdgeRouter),
   dnsUtils.generateDNSAlias('prometheus-homeassistant.corp.aetherrootr.com', k8sEdgeRouter),

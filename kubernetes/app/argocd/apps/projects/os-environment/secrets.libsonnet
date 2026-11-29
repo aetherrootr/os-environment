@@ -60,6 +60,11 @@
     destinationNamespace: 'infrastructure',
   },
   {
+    appName: 'headplane-secret-prod',
+    appPath: 'kubernetes/secrets/headplane-secret',
+    destinationNamespace: 'infrastructure',
+  },
+  {
     appName: 'immich-postgresdb-secret-prod',
     appPath: 'kubernetes/secrets/immich-postgresdb-secret',
     destinationNamespace: 'applications-and-services',

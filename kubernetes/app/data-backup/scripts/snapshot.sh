@@ -33,12 +33,26 @@ done
 
 echo "weekly snapshot $today started at $(date)"
 rclone mkdir "$snapshot"
-rclone delete "$snapshot" --include '/_SUCCESS' --max-depth 1
-rclone sync "$latest" "$snapshot" --exclude '/_SUCCESS' \
-  --delete-after --max-delete "$MAX_DELETE" --no-update-dir-modtime \
-  --transfers 4 --checkers 8 --stats 1m --log-level INFO
-rclone check "$latest" "$snapshot" --one-way --exclude '/_SUCCESS'
-rclone copyto /tmp/backup-state/latest-success.json "$snapshot/_SUCCESS"
+marker=$(rclone lsf "$snapshot" --files-only --max-depth 1 --include '/_SUCCESS')
+if [ "$marker" = '_SUCCESS' ]; then
+  rclone copyto "$snapshot/_SUCCESS" /tmp/backup-state/snapshot-success.json
+  if ! cmp -s /tmp/backup-state/latest-success.json /tmp/backup-state/snapshot-success.json; then
+    echo "published snapshot marker differs from the source: $snapshot" >&2
+    exit 1
+  fi
+  echo "weekly snapshot already verified: $snapshot"
+else
+  rclone sync "$latest" "$snapshot" --exclude '/_SUCCESS' \
+    --delete-after --max-delete "$MAX_DELETE" --no-update-dir-modtime \
+    --transfers 4 --checkers 8 --stats 1m --log-level INFO
+  rclone check "$latest" "$snapshot" --one-way --exclude '/_SUCCESS'
+  rclone copyto "$latest/_SUCCESS" /tmp/backup-state/source-after-check.json
+  if ! cmp -s /tmp/backup-state/latest-success.json /tmp/backup-state/source-after-check.json; then
+    echo "source generation changed during snapshot: $snapshot" >&2
+    exit 1
+  fi
+  rclone copyto /tmp/backup-state/latest-success.json "$snapshot/_SUCCESS"
+fi
 
 # Retention only runs after a complete, verified weekly snapshot is published.
 rclone lsf "$weekly" --dirs-only --max-depth 1 > /tmp/backup-weeks.txt
@@ -48,7 +62,14 @@ while IFS= read -r entry; do
     backup_day=$(printf '%s' "$name" | tr -d '-')
     if [ "$backup_day" -le "$cutoff" ]; then
       echo "deleting expired snapshot $weekly/$name ..."
-      rclone purge "$weekly/$name"
+      if ! rclone purge "$weekly/$name"; then
+        rclone lsf "$weekly" --dirs-only --max-depth 1 > /tmp/backup-weeks-after-purge.txt
+        if grep -Fxq "$entry" /tmp/backup-weeks-after-purge.txt; then
+          echo "expired snapshot still exists: $weekly/$name" >&2
+          exit 1
+        fi
+        echo "confirmed expired snapshot is absent: $weekly/$name"
+      fi
     fi
   fi
 done < /tmp/backup-weeks.txt

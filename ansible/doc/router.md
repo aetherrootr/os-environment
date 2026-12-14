@@ -12,6 +12,7 @@ Edit the appropriate file:
 - `dns/nodes.libsonnet`: server addresses.
 - `dns/applications.libsonnet`: application domains.
 - `dns/storages.libsonnet`: storage endpoints.
+- `dns/switches.libsonnet`: switch addresses.
 
 Use `generateDNSRecord` for IPv4 or IPv6 addresses and `generateDNSAlias` for
 aliases to fully qualified names defined by local records or other aliases:

@@ -86,7 +86,7 @@ local k8sUtils = import 'utils/k8s-utils.libsonnet';
     ],
     ports=[
       k8sUtils.generateContainerPort(name='grpc', containerPort=$.thanosSidecarGrpcPort),
-      k8sUtils.generateContainerPort(name='http', containerPort=$.thanosSidecarHttpPort),
+      k8sUtils.generateContainerPort(name='http-sidecar', containerPort=$.thanosSidecarHttpPort),
     ],
     volumeMounts=[
       k8sUtils.generateVolumeMount(
@@ -133,6 +133,7 @@ local k8sUtils = import 'utils/k8s-utils.libsonnet';
     k8sUtils.generateStatefulSet(
       namespace=$.namespace,
       appName=$.appName,
+      annotations={ 'checksum/config': std.md5($.prometheusYml) },
       containers=[containers] + (if $.disableThanosSidecar then [] else [sidecarContainers]),
       podSpec=k8sUtils.generatePodSpec(
         serviceAccountName='prometheus',

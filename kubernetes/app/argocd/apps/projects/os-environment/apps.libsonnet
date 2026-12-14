@@ -211,6 +211,11 @@
     destinationNamespace: 'infrastructure',
   },
   {
+    appName: 'mikrotik-exporter-prod',
+    appPath: 'kubernetes/app/monitor/exporters/mikrotik-exporter',
+    destinationNamespace: 'infrastructure',
+  },
+  {
     appName: 'qbittorrent-exporter-prod',
     appPath: 'kubernetes/app/monitor/exporters/qbittorrent-exporter',
     destinationNamespace: 'infrastructure',

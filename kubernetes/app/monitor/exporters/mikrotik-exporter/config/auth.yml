@@ -1,0 +1,9 @@
+auths:
+  mikrotik_v3:
+    version: 3
+    security_level: authPriv
+    username: prometheus
+    auth_protocol: SHA256
+    password: ${SNMP_AUTH_PASSWORD}
+    priv_protocol: AES
+    priv_password: ${SNMP_PRIV_PASSWORD}

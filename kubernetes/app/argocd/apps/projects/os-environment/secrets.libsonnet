@@ -125,6 +125,11 @@
     destinationNamespace: 'infrastructure',
   },
   {
+    appName: 'prometheus-mikrotik-exporter-secret-prod',
+    appPath: 'kubernetes/secrets/prometheus-mikrotik-exporter-secret',
+    destinationNamespace: 'infrastructure',
+  },
+  {
     appName: 'prometheus-qbittorrent-exporter-secret-prod',
     appPath: 'kubernetes/secrets/prometheus-qbittorrent-exporter-secret',
     destinationNamespace: 'infrastructure',

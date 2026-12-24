@@ -9,7 +9,7 @@ local homeassistantConfig = importstr 'config/configuration.yaml';
   port:: 8123,
   urlPrefix:: 'ha',
 
-  local containerImage = 'ghcr.io/home-assistant/home-assistant:2026.10.4',
+  local containerImage = 'ghcr.io/home-assistant/home-assistant:2026.12.3',
   local hosts = [k8sUtils.getServiceHostname(serviceName=$.urlPrefix)],
 
   local containers = k8sUtils.generateContainers(

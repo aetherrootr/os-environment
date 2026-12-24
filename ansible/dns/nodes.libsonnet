@@ -11,4 +11,5 @@ local dnsUtils = import 'utils.libsonnet';
   dnsUtils.generateDNSRecord('tailscale-exit-node-1.corp.aetherrootr.com', '192.168.8.105'),
   dnsUtils.generateDNSRecord('tailscale-backup-exit-node-1.corp.aetherrootr.com', '192.168.8.203'),
   dnsUtils.generateDNSRecord('vm-server-1.corp.aetherrootr.com', '192.168.8.136'),
+  dnsUtils.generateDNSRecord('remote-pc.corp.aetherrootr.com', '192.168.8.249'),
 ]

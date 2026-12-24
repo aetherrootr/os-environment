@@ -15,12 +15,13 @@ local k8sUtils = import 'utils/k8s-utils.libsonnet';
   serverReplicas:: 1,
   workerReplicas:: 2,
 
-  local containerImage = 'ghcr.io/goauthentik/server:2026.8.7',
+  local containerImage = 'ghcr.io/goauthentik/server:2026.11.1',
 
   local hosts = ['authentik.aetherrootr.com'],
 
   local authentikEnv = std.prune([
     k8sUtils.generateSecretEnv(name='AUTHENTIK_SECRET_KEY', secretName=$.authentikSecretName, key='authentik-secret-key'),
+    k8sUtils.generateEnv(name='AUTHENTIK_WEB__BASE_URL', value='https://' + hosts[0]),
     k8sUtils.generateEnv(name='AUTHENTIK_POSTGRESQL__HOST', value=$.databaseHost),
     k8sUtils.generateEnv(name='AUTHENTIK_POSTGRESQL__PORT', value=std.toString($.databasePort)),
     k8sUtils.generateEnv(name='AUTHENTIK_POSTGRESQL__NAME', value=$.databaseName),

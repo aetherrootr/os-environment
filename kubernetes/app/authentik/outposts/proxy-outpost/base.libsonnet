@@ -7,7 +7,7 @@ local k8sUtils = import 'utils/k8s-utils.libsonnet';
   port:: 9000,
   replicas:: 1,
 
-  local containerImage = 'ghcr.io/goauthentik/proxy:2026.8.7',
+  local containerImage = 'ghcr.io/goauthentik/proxy:2026.11.1',
   
   local hosts = [k8sUtils.getServiceHostname(serviceName=$.appName)],
 

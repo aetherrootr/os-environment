@@ -5,7 +5,7 @@ local k8sUtils = import 'utils/k8s-utils.libsonnet';
   appName:: 'cloudflared',
   replicas:: 1,
 
-  local containerImage = 'cloudflare/cloudflared:2026.10.7',
+  local containerImage = 'cloudflare/cloudflared:2026.12.2',
 
   local appEnv = std.prune([
     k8sUtils.generateSecretEnv(name='TUNNEL_TOKEN', secretName='cloudflared-secret', key='tunnel_token'),
